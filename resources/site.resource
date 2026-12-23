@@ -198,6 +198,12 @@ the link preview has a description
 
 # ---------- Appearance ----------
 
+the visitor chooses the ${theme:dark|light|browser} theme
+    Click    footer a >> text="${theme}"
+
+the visitor reloads the page
+    Reload
+
 the page background is ${shade:dark|light}
     ${colour}=    Get Style    body    background-color
     IF    $shade == 'dark'
