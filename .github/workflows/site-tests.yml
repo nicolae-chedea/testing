@@ -94,9 +94,11 @@ jobs:
           pattern: results-*
           path: results
       - name: Fetch the published site
-        # The site lives on the gh-pages branch. The first run has none yet.
+        # The site lives on the gh-pages branch. It is opened as a second working
+        # tree of this checkout, on a new branch without history, and filled with
+        # what is published now. The first run has nothing published yet.
         run: |
-          mkdir site
+          git worktree add --orphan -b gh-pages site
           if git fetch --quiet --depth 1 origin gh-pages; then
             git archive FETCH_HEAD | tar -x -C site
           fi
@@ -115,14 +117,12 @@ jobs:
           --summary "$GITHUB_STEP_SUMMARY"
       - name: Publish
         # The branch is replaced by a single commit each time, so the videos and
-        # traces of old runs do not pile up in the repository's history.
-        env:
-          GH_TOKEN: ${{ github.token }}
+        # traces of old runs do not pile up in the repository's history. The push
+        # uses the credentials the checkout step set up for this repository.
         run: |
           cd site
-          git init --quiet --initial-branch gh-pages
           git add --all
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit --quiet --message "Results of run ${{ github.run_number }}"
-          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          git push --force origin gh-pages
