@@ -18,6 +18,16 @@ A visitor who prefers light mode gets the light theme
     When the visitor opens the home page
     Then the page background is light
 
+Choosing a theme overrides the browser preference and is kept
+    Given a visitor who prefers a light colour scheme
+    When the visitor opens the home page
+    And the visitor chooses the dark theme
+    Then the page background is dark
+    When the visitor reloads the page
+    Then the page background is dark
+    And the visitor chooses the browser theme
+    Then the page background is light
+
 On a desktop the sidebar stays beside the content
     Given a desktop visitor
     When the visitor opens the home page
