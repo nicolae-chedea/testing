@@ -2,7 +2,7 @@
 
 End-to-end tests of [chedea.eu](https://chedea.eu), written as plain Given/When/Then scenarios and
 run every week in three browsers. The results are public:
-**[chedea.eu/testing](https://chedea.eu/testing/)**.
+**[testing.chedea.eu](https://testing.chedea.eu/)** (chedea.eu/testing leads there too).
 
 - **Scenarios:** [Robot Framework](https://robotframework.org) in its BDD style.
 - **Browser automation:** the [Browser library](https://robotframework-browser.org), which drives
