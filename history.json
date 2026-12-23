@@ -1,0 +1,112 @@
+{
+  "runs": [
+    {
+      "id": "6",
+      "started": "2026-12-23T10:14:28Z",
+      "trigger": "workflow_dispatch",
+      "run_url": "https://github.com/nicolae-chedea/testing/actions/runs/51306738820",
+      "target": "https://chedea.eu",
+      "browsers": {
+        "chromium": {
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 14.2
+        },
+        "firefox": {
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 17.9
+        },
+        "webkit": {
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 14.5
+        }
+      }
+    },
+    {
+      "id": "4",
+      "started": "2026-12-23T09:42:39Z",
+      "trigger": "workflow_dispatch",
+      "run_url": "https://github.com/nicolae-chedea/testing/actions/runs/51300638880",
+      "target": "https://chedea.eu",
+      "browsers": {
+        "chromium": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 6.8
+        },
+        "firefox": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 6.2
+        },
+        "webkit": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 6.9
+        }
+      }
+    },
+    {
+      "id": "3",
+      "started": "2026-12-23T09:31:57Z",
+      "trigger": "workflow_dispatch",
+      "run_url": "https://github.com/nicolae-chedea/testing/actions/runs/51298584975",
+      "target": "https://chedea.eu",
+      "browsers": {
+        "chromium": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 5.5
+        },
+        "firefox": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 8.4
+        },
+        "webkit": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 6.7
+        }
+      }
+    },
+    {
+      "id": "2",
+      "started": "2026-12-23T09:15:05Z",
+      "trigger": "workflow_dispatch",
+      "run_url": "https://github.com/nicolae-chedea/testing/actions/runs/51295363143",
+      "target": "https://chedea.eu",
+      "browsers": {
+        "chromium": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 4.7
+        },
+        "firefox": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 8.2
+        },
+        "webkit": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "seconds": 9.8
+        }
+      }
+    }
+  ]
+}

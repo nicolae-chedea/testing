@@ -1,0 +1,1041 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.13.18 on linux)" generated="2026-12-23T09:32:01.707317" rpa="false" schemaversion="5">
+<suite id="s1" name="chedea.eu" source="/home/runner/work/testing/testing/tests">
+<kw name="Open the browser" owner="visitor" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-12-23T09:32:01.953891" level="INFO">{"browser": "webkit", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "/home/runner/work/testing/testing/results/webkit/browser/traces/temp/60b19fb1-53bf-4782-b7df-2a41188c9558"}</msg>
+<msg time="2026-12-23T09:32:01.954865" level="INFO">Starting Browser process /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/BrowserBatteries/bin/wrapper/index.js using at 127.0.0.1:46393</msg>
+<msg time="2026-12-23T09:32:02.922116" level="INFO">Successfully created browser with options: {"browser":"webkit","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"/home/runner/work/testing/testing/results/webkit/browser/traces/temp/60b19fb1-53bf-4782-b7df-2a41188c9558"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-12-23T09:32:01.952492" elapsed="0.969880"/>
+</kw>
+<doc>Suite setup: one browser for the whole run.</doc>
+<status status="PASS" start="2026-12-23T09:32:01.951002" elapsed="0.971546"/>
+</kw>
+<suite id="s1-s1" name="Links" source="/home/runner/work/testing/testing/tests/links.robot">
+<test id="s1-s1-t1" name="Every link on the home page works" line="11">
+<kw name="Given a desktop visitor on the home page" owner="visitor" source_name="a ${device:desktop|phone} visitor on the ${page:home|CV} page">
+<kw name="Run Keyword" owner="BuiltIn">
+<kw name="a ${device} visitor" owner="visitor" source_name="a ${device:desktop|phone} visitor">
+<if>
+<branch type="IF" condition="$device == 'phone'">
+<kw name="Start a visit" owner="visitor">
+<arg>width=375</arg>
+<arg>height=812</arg>
+<doc>Opens a fresh browser context and an empty page.
+Does nothing if this scenario already has a visit open, so a template
+can repeat its "Given" step for every row.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:02.960183" elapsed="0.000064"/>
+</kw>
+<status status="NOT RUN" start="2026-12-23T09:32:02.959731" elapsed="0.000579"/>
+</branch>
+<branch type="ELSE">
+<kw name="Start a visit" owner="visitor">
+<kw name="Get Variable Value" owner="BuiltIn">
+<msg time="2026-12-23T09:32:02.961875" level="INFO">${open} = False</msg>
+<var>${open}</var>
+<arg>${VISIT_OPEN}</arg>
+<arg>${False}</arg>
+<doc>Returns variable value or `default` if the variable does not exist.</doc>
+<status status="PASS" start="2026-12-23T09:32:02.961063" elapsed="0.000844"/>
+</kw>
+<if>
+<branch type="IF" condition="${open}">
+<return>
+<status status="NOT RUN" start="2026-12-23T09:32:02.962100" elapsed="0.000055"/>
+</return>
+<status status="NOT RUN" start="2026-12-23T09:32:02.961999" elapsed="0.000202"/>
+</branch>
+<status status="PASS" start="2026-12-23T09:32:02.961979" elapsed="0.000263"/>
+</if>
+<variable name="${viewport}">
+<msg time="2026-12-23T09:32:02.962555" level="INFO">${viewport} = {'width': 1280, 'height': 800}</msg>
+<var>${{ {'width': int($width), 'height': int($height)} }}</var>
+<status status="PASS" start="2026-12-23T09:32:02.962287" elapsed="0.000302"/>
+</variable>
+<if>
+<branch type="IF" condition="$RECORD.lower() == 'true'">
+<kw name="Slug For" owner="Recordings">
+<var>${slug}</var>
+<arg>${TEST NAME}</arg>
+<doc>Turn a scenario name into a name that is safe to use for a file.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:02.962929" elapsed="0.000060"/>
+</kw>
+<variable name="${RECORDING_DIR}" scope="TEST">
+<var>${OUTPUT DIR}/videos/.recording-${slug}</var>
+<status status="NOT RUN" start="2026-12-23T09:32:02.963046" elapsed="0.000059"/>
+</variable>
+<variable name="${video}">
+<var>${{ {'dir': $RECORDING_DIR, 'size': $viewport} }}</var>
+<status status="NOT RUN" start="2026-12-23T09:32:02.963160" elapsed="0.000050"/>
+</variable>
+<kw name="New Context" owner="Browser">
+<arg>viewport=${viewport}</arg>
+<arg>colorScheme=${colour_scheme}</arg>
+<arg>recordVideo=${video}</arg>
+<arg>tracing=${OUTPUT DIR}/traces/${slug}.zip</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:02.963491" elapsed="0.000089"/>
+</kw>
+<status status="NOT RUN" start="2026-12-23T09:32:02.962678" elapsed="0.000957"/>
+</branch>
+<branch type="ELSE">
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-23T09:32:02.965810" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "colorScheme": "light",
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  }
+}</msg>
+<msg time="2026-12-23T09:32:03.012504" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-23T09:32:03.012577" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'colorScheme': 'light', 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 800}}</msg>
+<arg>viewport=${viewport}</arg>
+<arg>colorScheme=${colour_scheme}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-23T09:32:02.963984" elapsed="0.048744"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:02.963673" elapsed="0.049172"/>
+</branch>
+<status status="PASS" start="2026-12-23T09:32:02.962660" elapsed="0.050252"/>
+</if>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-23T09:32:04.468988" level="INFO">Successfully initialized new page object and opened url: about:blank</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-23T09:32:03.013133" elapsed="1.456153"/>
+</kw>
+<variable name="${VISIT_OPEN}" scope="TEST">
+<msg time="2026-12-23T09:32:04.469685" level="INFO">${VISIT_OPEN} = True</msg>
+<var>${True}</var>
+<status status="PASS" start="2026-12-23T09:32:04.469399" elapsed="0.000321"/>
+</variable>
+<arg>width=1280</arg>
+<arg>height=800</arg>
+<doc>Opens a fresh browser context and an empty page.
+Does nothing if this scenario already has a visit open, so a template
+can repeat its "Given" step for every row.</doc>
+<status status="PASS" start="2026-12-23T09:32:02.960640" elapsed="1.509211"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:02.960362" elapsed="1.509547"/>
+</branch>
+<status status="PASS" start="2026-12-23T09:32:02.959701" elapsed="1.510253"/>
+</if>
+<doc>Starts a visit on a desktop screen or a phone screen.</doc>
+<status status="PASS" start="2026-12-23T09:32:02.959447" elapsed="1.510560"/>
+</kw>
+<arg>a ${device} visitor</arg>
+<doc>Executes the given keyword with the given arguments.</doc>
+<status status="PASS" start="2026-12-23T09:32:02.958699" elapsed="1.511369"/>
+</kw>
+<kw name="Run Keyword" owner="BuiltIn">
+<kw name="the visitor opens the ${page} page" owner="visitor" source_name="the visitor opens the ${page:home|CV} page">
+<variable name="&amp;{paths}">
+<msg time="2026-12-23T09:32:04.471738" level="INFO">&amp;{paths} = { home=/ | CV=/cv/ }</msg>
+<var>home=/</var>
+<var>CV=/cv/</var>
+<status status="PASS" start="2026-12-23T09:32:04.471375" elapsed="0.000430"/>
+</variable>
+<kw name="Go To" owner="Browser">
+<msg time="2026-12-23T09:32:05.160253" level="INFO">Successfully opened URL https://chedea.eu/</msg>
+<arg>${BASE_URL}${paths}[${page}]</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Navigates to the given ``url``.</doc>
+<status status="PASS" start="2026-12-23T09:32:04.472122" elapsed="0.688486"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:04.470970" elapsed="0.689946"/>
+</kw>
+<arg>the visitor opens the ${page} page</arg>
+<doc>Executes the given keyword with the given arguments.</doc>
+<status status="PASS" start="2026-12-23T09:32:04.470263" elapsed="0.690768"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:02.958069" elapsed="2.203082"/>
+</kw>
+<kw name="When the visitor tries every link on the page" owner="site">
+<kw name="Evaluate JavaScript" owner="Browser">
+<msg time="2026-12-23T09:32:05.173391" level="INFO">JavaScript executed successfully.</msg>
+<msg time="2026-12-23T09:32:05.173675" level="INFO">${hrefs} = ['https://chedea.eu/', 'https://chedea.eu/', 'https://chedea.eu/#welcome', 'https://chedea.eu/cv/#cv', 'https://chedea.eu/pdf/Profile.pdf', 'https://www.linkedin.com/in/nicu-chedea/', 'https://github....</msg>
+<var>${hrefs}</var>
+<arg>${None}</arg>
+<arg>() =&gt; [...document.querySelectorAll('a[href]')].map(link =&gt; link.href)</arg>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Executes the given JavaScript in the browser page.</doc>
+<status status="PASS" start="2026-12-23T09:32:05.162376" elapsed="0.011333"/>
+</kw>
+<kw name="Sort Links" owner="Links">
+<msg time="2026-12-23T09:32:05.174510" level="INFO">${links} = {'internal': ['https://chedea.eu/', 'https://chedea.eu/cv/', 'https://chedea.eu/pdf/Profile.pdf'], 'external': ['http://bit.ly/flex-pelican', 'http://getpelican.com/', 'https://github.com/nicolae-ched...</msg>
+<var>${links}</var>
+<arg>${BASE_URL}</arg>
+<arg>${hrefs}</arg>
+<doc>Group the links of a page by where they lead.</doc>
+<status status="PASS" start="2026-12-23T09:32:05.173960" elapsed="0.000583"/>
+</kw>
+<variable name="@{internal}">
+<msg time="2026-12-23T09:32:05.174755" level="INFO">@{internal} = [ ]</msg>
+<status status="PASS" start="2026-12-23T09:32:05.174619" elapsed="0.000166"/>
+</variable>
+<for flavor="IN">
+<iter>
+<kw name="Http" owner="Browser">
+<msg time="2026-12-23T09:32:05.191017" level="INFO">${response} = {'status': 200, 'statusText': 'OK', 'ok': True, 'url': 'https://chedea.eu/', 'headers': {'accept-ranges': 'bytes', 'access-control-allow-origin': '*', 'age': '0', 'cache-control': 'max-age=600', 'cont...</msg>
+<var>${response}</var>
+<arg>${url}</arg>
+<arg>HEAD</arg>
+<tag>HTTP</tag>
+<tag>Setter</tag>
+<doc>Sends an HTTP request with the browser's ``fetch`` from the active page.</doc>
+<status status="PASS" start="2026-12-23T09:32:05.175408" elapsed="0.015658"/>
+</kw>
+<variable name="&amp;{answer}">
+<msg time="2026-12-23T09:32:05.191457" level="INFO">&amp;{answer} = { url=https://chedea.eu/ | status=200 }</msg>
+<var>url=${url}</var>
+<var>status=${response}[status]</var>
+<status status="PASS" start="2026-12-23T09:32:05.191178" elapsed="0.000314"/>
+</variable>
+<kw name="Append To List" owner="Collections">
+<arg>${internal}</arg>
+<arg>${answer}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-12-23T09:32:05.191692" elapsed="0.000395"/>
+</kw>
+<var name="${url}">https://chedea.eu/</var>
+<status status="PASS" start="2026-12-23T09:32:05.175125" elapsed="0.017019"/>
+</iter>
+<iter>
+<kw name="Http" owner="Browser">
+<msg time="2026-12-23T09:32:05.243698" level="INFO">${response} = {'status': 200, 'statusText': 'OK', 'ok': True, 'url': 'https://chedea.eu/cv/', 'headers': {'accept-ranges': 'bytes', 'access-control-allow-origin': '*', 'age': '0', 'cache-control': 'max-age=600', 'c...</msg>
+<var>${response}</var>
+<arg>${url}</arg>
+<arg>HEAD</arg>
+<tag>HTTP</tag>
+<tag>Setter</tag>
+<doc>Sends an HTTP request with the browser's ``fetch`` from the active page.</doc>
+<status status="PASS" start="2026-12-23T09:32:05.192573" elapsed="0.051177"/>
+</kw>
+<variable name="&amp;{answer}">
+<msg time="2026-12-23T09:32:05.244180" level="INFO">&amp;{answer} = { url=https://chedea.eu/cv/ | status=200 }</msg>
+<var>url=${url}</var>
+<var>status=${response}[status]</var>
+<status status="PASS" start="2026-12-23T09:32:05.243903" elapsed="0.000311"/>
+</variable>
+<kw name="Append To List" owner="Collections">
+<arg>${internal}</arg>
+<arg>${answer}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-12-23T09:32:05.244419" elapsed="0.000338"/>
+</kw>
+<var name="${url}">https://chedea.eu/cv/</var>
+<status status="PASS" start="2026-12-23T09:32:05.192296" elapsed="0.052518"/>
+</iter>
+<iter>
+<kw name="Http" owner="Browser">
+<msg time="2026-12-23T09:32:05.292281" level="INFO">${response} = {'status': 200, 'statusText': 'OK', 'ok': True, 'url': 'https://chedea.eu/pdf/Profile.pdf', 'headers': {'accept-ranges': 'bytes', 'access-control-allow-origin': '*', 'age': '0', 'cache-control': 'max-...</msg>
+<var>${response}</var>
+<arg>${url}</arg>
+<arg>HEAD</arg>
+<tag>HTTP</tag>
+<tag>Setter</tag>
+<doc>Sends an HTTP request with the browser's ``fetch`` from the active page.</doc>
+<status status="PASS" start="2026-12-23T09:32:05.245269" elapsed="0.047061"/>
+</kw>
+<variable name="&amp;{answer}">
+<msg time="2026-12-23T09:32:05.292730" level="INFO">&amp;{answer} = { url=https://chedea.eu/pdf/Profile.pdf | status=200 }</msg>
+<var>url=${url}</var>
+<var>status=${response}[status]</var>
+<status status="PASS" start="2026-12-23T09:32:05.292446" elapsed="0.000334"/>
+</variable>
+<kw name="Append To List" owner="Collections">
+<arg>${internal}</arg>
+<arg>${answer}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-12-23T09:32:05.293092" elapsed="0.000523"/>
+</kw>
+<var name="${url}">https://chedea.eu/pdf/Profile.pdf</var>
+<status status="PASS" start="2026-12-23T09:32:05.244994" elapsed="0.048682"/>
+</iter>
+<var>${url}</var>
+<value>@{links}[internal]</value>
+<status status="PASS" start="2026-12-23T09:32:05.174895" elapsed="0.118842"/>
+</for>
+<kw name="Check Links" owner="Links">
+<msg time="2026-12-23T09:32:07.286061" level="INFO">${external} = [{'url': 'http://bit.ly/flex-pelican', 'requested': True, 'ok': True, 'status': 200, 'final_url': 'https://github.com/alexandrevicenzi/Flex', 'problem': ''}, {'url': 'http://getpelican.com/', 'request...</msg>
+<var>${external}</var>
+<arg>${links}[external]</arg>
+<arg>${LINKS_NOT_REQUESTED}</arg>
+<doc>Check every link in ``urls`` and return one answer per link.</doc>
+<status status="PASS" start="2026-12-23T09:32:05.293950" elapsed="1.992187"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-23T09:32:07.286976" level="INFO">Internal links: [{'url': 'https://chedea.eu/', 'status': 200}, {'url': 'https://chedea.eu/cv/', 'status': 200}, {'url': 'https://chedea.eu/pdf/Profile.pdf', 'status': 200}]</msg>
+<arg>Internal links: ${internal}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.286493" elapsed="0.000543"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-23T09:32:07.287578" level="INFO">External links: [{'url': 'http://bit.ly/flex-pelican', 'requested': True, 'ok': True, 'status': 200, 'final_url': 'https://github.com/alexandrevicenzi/Flex', 'problem': ''}, {'url': 'http://getpelican.com/', 'requested': True, 'ok': True, 'status': 200, 'final_url': 'https://getpelican.com/', 'problem': ''}, {'url': 'https://github.com/nicolae-chedea', 'requested': True, 'ok': True, 'status': 200, 'final_url': 'https://github.com/nicolae-chedea', 'problem': ''}, {'url': 'https://github.com/nicolae-chedea/nicolae-chedea.github.io', 'requested': True, 'ok': True, 'status': 200, 'final_url': 'https://github.com/nicolae-chedea/nicolae-chedea.github.io', 'problem': ''}, {'url': 'https://www.linkedin.com/in/nicu-chedea/', 'requested': False, 'ok': True, 'status': None, 'final_url': '', 'problem': ''}]</msg>
+<arg>External links: ${external}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.287262" elapsed="0.000375"/>
+</kw>
+<variable name="${LINKS}" scope="TEST">
+<msg time="2026-12-23T09:32:07.287884" level="INFO">${LINKS} = {'internal': ['https://chedea.eu/', 'https://chedea.eu/cv/', 'https://chedea.eu/pdf/Profile.pdf'], 'external': ['http://bit.ly/flex-pelican', 'http://getpelican.com/', 'https://github.com/nicolae-ched...</msg>
+<var>${links}</var>
+<status status="PASS" start="2026-12-23T09:32:07.287699" elapsed="0.000216"/>
+</variable>
+<variable name="${INTERNAL_ANSWERS}" scope="TEST">
+<msg time="2026-12-23T09:32:07.288171" level="INFO">${INTERNAL_ANSWERS} = [{'url': 'https://chedea.eu/', 'status': 200}, {'url': 'https://chedea.eu/cv/', 'status': 200}, {'url': 'https://chedea.eu/pdf/Profile.pdf', 'status': 200}]</msg>
+<var>${internal}</var>
+<status status="PASS" start="2026-12-23T09:32:07.288029" elapsed="0.000171"/>
+</variable>
+<variable name="${EXTERNAL_ANSWERS}" scope="TEST">
+<msg time="2026-12-23T09:32:07.288388" level="INFO">${EXTERNAL_ANSWERS} = [{'url': 'http://bit.ly/flex-pelican', 'requested': True, 'ok': True, 'status': 200, 'final_url': 'https://github.com/alexandrevicenzi/Flex', 'problem': ''}, {'url': 'http://getpelican.com/', 'request...</msg>
+<var>${external}</var>
+<status status="PASS" start="2026-12-23T09:32:07.288256" elapsed="0.000161"/>
+</variable>
+<doc>Collects every link of the page and asks each address for an answer.
+Links to the site itself are fetched by the browser. Links to other websites are
+requested by a Python helper, because a page may not read another site's answer.</doc>
+<status status="PASS" start="2026-12-23T09:32:05.161743" elapsed="2.126752"/>
+</kw>
+<kw name="Then every link to the site itself opens" owner="site">
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-12-23T09:32:07.289542" level="INFO">Length is 3.</msg>
+<arg>${INTERNAL_ANSWERS}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.289068" elapsed="0.000532"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-23T09:32:07.290453" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${answer}[status]</arg>
+<arg>200</arg>
+<arg>msg=${answer}[url] answered ${answer}[status].</arg>
+<arg>values=False</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.290048" elapsed="0.000477"/>
+</kw>
+<var name="${answer}">{'url': 'https://chedea.eu/', 'status': 200}</var>
+<status status="PASS" start="2026-12-23T09:32:07.289882" elapsed="0.000697"/>
+</iter>
+<iter>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-23T09:32:07.291238" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${answer}[status]</arg>
+<arg>200</arg>
+<arg>msg=${answer}[url] answered ${answer}[status].</arg>
+<arg>values=False</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.290856" elapsed="0.000450"/>
+</kw>
+<var name="${answer}">{'url': 'https://chedea.eu/cv/', 'status': 200}</var>
+<status status="PASS" start="2026-12-23T09:32:07.290679" elapsed="0.000678"/>
+</iter>
+<iter>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-23T09:32:07.292005" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${answer}[status]</arg>
+<arg>200</arg>
+<arg>msg=${answer}[url] answered ${answer}[status].</arg>
+<arg>values=False</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.291616" elapsed="0.000457"/>
+</kw>
+<var name="${answer}">{'url': 'https://chedea.eu/pdf/Profile.pdf', 'status': 200}</var>
+<status status="PASS" start="2026-12-23T09:32:07.291454" elapsed="0.000670"/>
+</iter>
+<var>${answer}</var>
+<value>@{INTERNAL_ANSWERS}</value>
+<status status="PASS" start="2026-12-23T09:32:07.289674" elapsed="0.002495"/>
+</for>
+<status status="PASS" start="2026-12-23T09:32:07.288712" elapsed="0.003532"/>
+</kw>
+<kw name="And every link to another website is answered" owner="site">
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-12-23T09:32:07.293102" level="INFO">Length is 5.</msg>
+<arg>${EXTERNAL_ANSWERS}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.292777" elapsed="0.000380"/>
+</kw>
+<for flavor="IN">
+<iter>
+<if>
+<branch type="IF" condition="not ${answer}[requested]">
+<kw name="Log" owner="BuiltIn">
+<arg>${answer}[url] was not requested: it is a known address of a site that refuses automated requests.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:07.293787" elapsed="0.000076"/>
+</kw>
+<status status="NOT RUN" start="2026-12-23T09:32:07.293502" elapsed="0.000408"/>
+</branch>
+<branch type="ELSE">
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${answer}[ok]</arg>
+<arg>msg=${answer}[url] ${answer}[problem].</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.294111" elapsed="0.000438"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:07.293949" elapsed="0.000652"/>
+</branch>
+<status status="PASS" start="2026-12-23T09:32:07.293482" elapsed="0.001155"/>
+</if>
+<var name="${answer}">{'url': 'http://bit.ly/flex-pelican', 'requested': True, 'ok': True, 'status': 200, 'final_url': 'https://github.com/alexandrevicenzi/Flex', 'problem': ''}</var>
+<status status="PASS" start="2026-12-23T09:32:07.293406" elapsed="0.001256"/>
+</iter>
+<iter>
+<if>
+<branch type="IF" condition="not ${answer}[requested]">
+<kw name="Log" owner="BuiltIn">
+<arg>${answer}[url] was not requested: it is a known address of a site that refuses automated requests.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:07.295170" elapsed="0.000058"/>
+</kw>
+<status status="NOT RUN" start="2026-12-23T09:32:07.294905" elapsed="0.000367"/>
+</branch>
+<branch type="ELSE">
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${answer}[ok]</arg>
+<arg>msg=${answer}[url] ${answer}[problem].</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.295466" elapsed="0.000404"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:07.295307" elapsed="0.000614"/>
+</branch>
+<status status="PASS" start="2026-12-23T09:32:07.294887" elapsed="0.001070"/>
+</if>
+<var name="${answer}">{'url': 'http://getpelican.com/', 'requested': True, 'ok': True, 'status': 200, 'final_url': 'https://getpelican.com/', 'problem': ''}</var>
+<status status="PASS" start="2026-12-23T09:32:07.294797" elapsed="0.001182"/>
+</iter>
+<iter>
+<if>
+<branch type="IF" condition="not ${answer}[requested]">
+<kw name="Log" owner="BuiltIn">
+<arg>${answer}[url] was not requested: it is a known address of a site that refuses automated requests.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:07.296468" elapsed="0.000055"/>
+</kw>
+<status status="NOT RUN" start="2026-12-23T09:32:07.296201" elapsed="0.000365"/>
+</branch>
+<branch type="ELSE">
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${answer}[ok]</arg>
+<arg>msg=${answer}[url] ${answer}[problem].</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.296757" elapsed="0.000407"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:07.296602" elapsed="0.000613"/>
+</branch>
+<status status="PASS" start="2026-12-23T09:32:07.296184" elapsed="0.001067"/>
+</if>
+<var name="${answer}">{'url': 'https://github.com/nicolae-chedea', 'requested': True, 'ok': True, 'status': 200, 'final_url': 'https://github.com/nicolae-chedea', 'problem': ''}</var>
+<status status="PASS" start="2026-12-23T09:32:07.296112" elapsed="0.001162"/>
+</iter>
+<iter>
+<if>
+<branch type="IF" condition="not ${answer}[requested]">
+<kw name="Log" owner="BuiltIn">
+<arg>${answer}[url] was not requested: it is a known address of a site that refuses automated requests.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:07.297751" elapsed="0.000054"/>
+</kw>
+<status status="NOT RUN" start="2026-12-23T09:32:07.297494" elapsed="0.000386"/>
+</branch>
+<branch type="ELSE">
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${answer}[ok]</arg>
+<arg>msg=${answer}[url] ${answer}[problem].</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.298081" elapsed="0.000410"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:07.297919" elapsed="0.000658"/>
+</branch>
+<status status="PASS" start="2026-12-23T09:32:07.297477" elapsed="0.001143"/>
+</if>
+<var name="${answer}">{'url': 'https://github.com/nicolae-chedea/nicolae-chedea.github.io', 'requested': True, 'ok': True, 'status': 200, 'final_url': 'https://github.com/nicolae-chedea/nicolae-chedea.github.io', 'problem'...</var>
+<status status="PASS" start="2026-12-23T09:32:07.297406" elapsed="0.001238"/>
+</iter>
+<iter>
+<if>
+<branch type="IF" condition="not ${answer}[requested]">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-23T09:32:07.299549" level="INFO">https://www.linkedin.com/in/nicu-chedea/ was not requested: it is a known address of a site that refuses automated requests.</msg>
+<arg>${answer}[url] was not requested: it is a known address of a site that refuses automated requests.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.299245" elapsed="0.000360"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:07.298932" elapsed="0.000718"/>
+</branch>
+<branch type="ELSE">
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${answer}[ok]</arg>
+<arg>msg=${answer}[url] ${answer}[problem].</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:07.299873" elapsed="0.000058"/>
+</kw>
+<status status="NOT RUN" start="2026-12-23T09:32:07.299689" elapsed="0.000301"/>
+</branch>
+<status status="PASS" start="2026-12-23T09:32:07.298913" elapsed="0.001119"/>
+</if>
+<var name="${answer}">{'url': 'https://www.linkedin.com/in/nicu-chedea/', 'requested': False, 'ok': True, 'status': None, 'final_url': '', 'problem': ''}</var>
+<status status="PASS" start="2026-12-23T09:32:07.298799" elapsed="0.001257"/>
+</iter>
+<var>${answer}</var>
+<value>@{EXTERNAL_ANSWERS}</value>
+<status status="PASS" start="2026-12-23T09:32:07.293216" elapsed="0.006885"/>
+</for>
+<status status="PASS" start="2026-12-23T09:32:07.292467" elapsed="0.007705"/>
+</kw>
+<kw name="And every email link is addressed to &quot;${EMAIL}&quot;" owner="site" source_name="every email link is addressed to &quot;${address}&quot;">
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-12-23T09:32:07.301102" level="INFO">Length is 1.</msg>
+<arg>${LINKS}[email]</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.300745" elapsed="0.000414"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${link}</arg>
+<arg>mailto:${address}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.301554" elapsed="0.000427"/>
+</kw>
+<var name="${link}">mailto:nicu@chedea.eu</var>
+<status status="PASS" start="2026-12-23T09:32:07.301371" elapsed="0.000669"/>
+</iter>
+<var>${link}</var>
+<value>@{LINKS}[email]</value>
+<status status="PASS" start="2026-12-23T09:32:07.301218" elapsed="0.000869"/>
+</for>
+<status status="PASS" start="2026-12-23T09:32:07.300407" elapsed="0.001751"/>
+</kw>
+<kw name="End the visit" owner="visitor" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Close Context" owner="Browser">
+<msg time="2026-12-23T09:32:07.307158" level="INFO">Switching browser to CURRENT</msg>
+<msg time="2026-12-23T09:32:07.310276" level="INFO">Returned active browser id. CURRENT</msg>
+<msg time="2026-12-23T09:32:07.312316" level="INFO">Switching context to CURRENT in CURRENT</msg>
+<msg time="2026-12-23T09:32:07.316421" level="INFO">Returned active context id: CURRENT</msg>
+<msg time="2026-12-23T09:32:07.317186" level="INFO">Switching context to context=40b0a988-efe2-41d1-88ab-53a3f38b9a15 in CURRENT</msg>
+<msg time="2026-12-23T09:32:07.321210" level="INFO">Successfully changed active context: context=40b0a988-efe2-41d1-88ab-53a3f38b9a15</msg>
+<msg time="2026-12-23T09:32:07.327612" level="INFO">Successfully closed Context</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes a Context.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.303224" elapsed="0.024566"/>
+</kw>
+<arg>Close Context</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.302867" elapsed="0.025047"/>
+</kw>
+<kw name="Get Variable Value" owner="BuiltIn">
+<msg time="2026-12-23T09:32:07.329338" level="INFO">${recording} = </msg>
+<var>${recording}</var>
+<arg>${RECORDING_DIR}</arg>
+<arg>${EMPTY}</arg>
+<doc>Returns variable value or `default` if the variable does not exist.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.328114" elapsed="0.001258"/>
+</kw>
+<if>
+<branch type="IF" condition="$recording">
+<kw name="Slug For" owner="Recordings">
+<var>${slug}</var>
+<arg>${TEST NAME}</arg>
+<doc>Turn a scenario name into a name that is safe to use for a file.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:07.329729" elapsed="0.000060"/>
+</kw>
+<kw name="Keep Video" owner="Recordings">
+<var>${video}</var>
+<arg>${recording}</arg>
+<arg>${OUTPUT DIR}/videos/${slug}.webm</arg>
+<doc>Move the one video Playwright recorded in ``recording_dir`` to ``target``.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:07.329968" elapsed="0.000060"/>
+</kw>
+<if>
+<branch type="IF" condition="$video">
+<kw name="Log" owner="BuiltIn">
+<arg>&lt;video controls preload="none" width="640" src="videos/${slug}.webm"&gt;&lt;/video&gt;</arg>
+<arg>html=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:07.330510" elapsed="0.000064"/>
+</kw>
+<status status="NOT RUN" start="2026-12-23T09:32:07.330200" elapsed="0.000429"/>
+</branch>
+<status status="NOT RUN" start="2026-12-23T09:32:07.330163" elapsed="0.000510"/>
+</if>
+<status status="NOT RUN" start="2026-12-23T09:32:07.329473" elapsed="0.001224"/>
+</branch>
+<status status="PASS" start="2026-12-23T09:32:07.329447" elapsed="0.001283"/>
+</if>
+<doc>Test teardown: closes the visit, which is also what saves its video and trace.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.302471" elapsed="0.028315"/>
+</kw>
+<tag>links</tag>
+<timeout value="2 minutes"/>
+<status status="PASS" start="2026-12-23T09:32:02.954023" elapsed="4.376907"/>
+</test>
+<doc>Every link on the home page takes the visitor somewhere that works.</doc>
+<status status="PASS" start="2026-12-23T09:32:02.922642" elapsed="4.415246"/>
+</suite>
+<suite id="s1-s2" name="Site structure" source="/home/runner/work/testing/testing/tests/structure.robot">
+<test id="s1-s2-t1" name="The site has all its sections" line="11">
+<kw name="Given a desktop visitor on the home page" owner="visitor" source_name="a ${device:desktop|phone} visitor on the ${page:home|CV} page">
+<kw name="Run Keyword" owner="BuiltIn">
+<kw name="a ${device} visitor" owner="visitor" source_name="a ${device:desktop|phone} visitor">
+<if>
+<branch type="IF" condition="$device == 'phone'">
+<kw name="Start a visit" owner="visitor">
+<arg>width=375</arg>
+<arg>height=812</arg>
+<doc>Opens a fresh browser context and an empty page.
+Does nothing if this scenario already has a visit open, so a template
+can repeat its "Given" step for every row.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:07.358777" elapsed="0.000097"/>
+</kw>
+<status status="NOT RUN" start="2026-12-23T09:32:07.358354" elapsed="0.000605"/>
+</branch>
+<branch type="ELSE">
+<kw name="Start a visit" owner="visitor">
+<kw name="Get Variable Value" owner="BuiltIn">
+<msg time="2026-12-23T09:32:07.360756" level="INFO">${open} = False</msg>
+<var>${open}</var>
+<arg>${VISIT_OPEN}</arg>
+<arg>${False}</arg>
+<doc>Returns variable value or `default` if the variable does not exist.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.359802" elapsed="0.001008"/>
+</kw>
+<if>
+<branch type="IF" condition="${open}">
+<return>
+<status status="NOT RUN" start="2026-12-23T09:32:07.361137" elapsed="0.000081"/>
+</return>
+<status status="NOT RUN" start="2026-12-23T09:32:07.360983" elapsed="0.000303"/>
+</branch>
+<status status="PASS" start="2026-12-23T09:32:07.360955" elapsed="0.000388"/>
+</if>
+<variable name="${viewport}">
+<msg time="2026-12-23T09:32:07.361731" level="INFO">${viewport} = {'width': 1280, 'height': 800}</msg>
+<var>${{ {'width': int($width), 'height': int($height)} }}</var>
+<status status="PASS" start="2026-12-23T09:32:07.361402" elapsed="0.000404"/>
+</variable>
+<if>
+<branch type="IF" condition="$RECORD.lower() == 'true'">
+<kw name="Slug For" owner="Recordings">
+<var>${slug}</var>
+<arg>${TEST NAME}</arg>
+<doc>Turn a scenario name into a name that is safe to use for a file.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:07.362274" elapsed="0.000080"/>
+</kw>
+<variable name="${RECORDING_DIR}" scope="TEST">
+<var>${OUTPUT DIR}/videos/.recording-${slug}</var>
+<status status="NOT RUN" start="2026-12-23T09:32:07.362431" elapsed="0.000078"/>
+</variable>
+<variable name="${video}">
+<var>${{ {'dir': $RECORDING_DIR, 'size': $viewport} }}</var>
+<status status="NOT RUN" start="2026-12-23T09:32:07.362581" elapsed="0.000065"/>
+</variable>
+<kw name="New Context" owner="Browser">
+<arg>viewport=${viewport}</arg>
+<arg>colorScheme=${colour_scheme}</arg>
+<arg>recordVideo=${video}</arg>
+<arg>tracing=${OUTPUT DIR}/traces/${slug}.zip</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:07.362984" elapsed="0.000090"/>
+</kw>
+<status status="NOT RUN" start="2026-12-23T09:32:07.361956" elapsed="0.001180"/>
+</branch>
+<branch type="ELSE">
+<kw name="New Context" owner="Browser">
+<msg time="2026-12-23T09:32:07.365544" level="INFO">{
+  "acceptDownloads": true,
+  "bypassCSP": false,
+  "colorScheme": "light",
+  "forcedColors": "none",
+  "ignoreHTTPSErrors": false,
+  "javaScriptEnabled": true,
+  "offline": false,
+  "reducedMotion": "no-preference",
+  "serviceWorkers": "allow",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  }
+}</msg>
+<msg time="2026-12-23T09:32:07.371163" level="INFO">Successfully created context. </msg>
+<msg time="2026-12-23T09:32:07.371222" level="INFO">{'acceptDownloads': True, 'bypassCSP': False, 'colorScheme': 'light', 'forcedColors': 'none', 'ignoreHTTPSErrors': False, 'javaScriptEnabled': True, 'offline': False, 'reducedMotion': 'no-preference', 'serviceWorkers': 'allow', 'viewport': {'width': 1280, 'height': 800}}</msg>
+<arg>viewport=${viewport}</arg>
+<arg>colorScheme=${colour_scheme}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new BrowserContext with specified options.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.363464" elapsed="0.008090"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:07.363176" elapsed="0.008478"/>
+</branch>
+<status status="PASS" start="2026-12-23T09:32:07.361934" elapsed="0.009787"/>
+</if>
+<kw name="New Page" owner="Browser">
+<msg time="2026-12-23T09:32:07.575306" level="INFO">Successfully initialized new page object and opened url: about:blank</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.372037" elapsed="0.203551"/>
+</kw>
+<variable name="${VISIT_OPEN}" scope="TEST">
+<msg time="2026-12-23T09:32:07.576026" level="INFO">${VISIT_OPEN} = True</msg>
+<var>${True}</var>
+<status status="PASS" start="2026-12-23T09:32:07.575700" elapsed="0.000372"/>
+</variable>
+<arg>width=1280</arg>
+<arg>height=800</arg>
+<doc>Opens a fresh browser context and an empty page.
+Does nothing if this scenario already has a visit open, so a template
+can repeat its "Given" step for every row.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.359297" elapsed="0.216907"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:07.359018" elapsed="0.217262"/>
+</branch>
+<status status="PASS" start="2026-12-23T09:32:07.358330" elapsed="0.218012"/>
+</if>
+<doc>Starts a visit on a desktop screen or a phone screen.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.358076" elapsed="0.218341"/>
+</kw>
+<arg>a ${device} visitor</arg>
+<doc>Executes the given keyword with the given arguments.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.357357" elapsed="0.219142"/>
+</kw>
+<kw name="Run Keyword" owner="BuiltIn">
+<kw name="the visitor opens the ${page} page" owner="visitor" source_name="the visitor opens the ${page:home|CV} page">
+<variable name="&amp;{paths}">
+<msg time="2026-12-23T09:32:07.578356" level="INFO">&amp;{paths} = { home=/ | CV=/cv/ }</msg>
+<var>home=/</var>
+<var>CV=/cv/</var>
+<status status="PASS" start="2026-12-23T09:32:07.578122" elapsed="0.000277"/>
+</variable>
+<kw name="Go To" owner="Browser">
+<msg time="2026-12-23T09:32:07.937041" level="INFO">Successfully opened URL https://chedea.eu/</msg>
+<arg>${BASE_URL}${paths}[${page}]</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Navigates to the given ``url``.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.578664" elapsed="0.358731"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:07.577710" elapsed="0.359882"/>
+</kw>
+<arg>the visitor opens the ${page} page</arg>
+<doc>Executes the given keyword with the given arguments.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.576770" elapsed="0.360966"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:07.356943" elapsed="0.580984"/>
+</kw>
+<kw name="Then the sidebar shows the name &quot;${NAME_ON_SITE}&quot; and the role &quot;${ROLE}&quot;" owner="site" source_name="the sidebar shows the name &quot;${name}&quot; and the role &quot;${role}&quot;">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-12-23T09:32:08.066743" level="INFO">Text: ['Nicu CHEDEA']</msg>
+<arg>aside h1</arg>
+<arg>==</arg>
+<arg>${name}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.939139" elapsed="0.127815"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-12-23T09:32:08.084897" level="INFO">Text: ['Software QA Manager']</msg>
+<arg>aside div &gt; p</arg>
+<arg>==</arg>
+<arg>${role}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.067320" elapsed="0.017739"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:07.938456" elapsed="0.146730"/>
+</kw>
+<kw name="And the sidebar menu offers" owner="site">
+<kw name="Evaluate JavaScript" owner="Browser">
+<msg time="2026-12-23T09:32:08.091777" level="INFO">JavaScript executed successfully.</msg>
+<msg time="2026-12-23T09:32:08.092040" level="INFO">${entries} = ['About', 'CV', 'CV (PDF)']</msg>
+<var>${entries}</var>
+<arg>${None}</arg>
+<arg>() =&gt; [...document.querySelectorAll('aside nav a')].map(link =&gt; link.textContent.trim())</arg>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Executes the given JavaScript in the browser page.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.085980" elapsed="0.006092"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-23T09:32:08.092906" level="INFO">${found} = ['About', 'CV', 'CV (PDF)']</msg>
+<var>${found}</var>
+<arg>[entry for entry in $entries if entry in $expected]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.092287" elapsed="0.000653"/>
+</kw>
+<kw name="Lists Should Be Equal" owner="Collections">
+<arg>${found}</arg>
+<arg>${expected}</arg>
+<arg>msg=The sidebar menu is ${entries}, expected it to offer ${expected} in that order.</arg>
+<arg>values=False</arg>
+<doc>Fails if given lists are unequal.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.093211" elapsed="0.000771"/>
+</kw>
+<arg>@{MENU}</arg>
+<doc>The menu has these entries, in this order. Extra entries are allowed, so
+adding a page to the site does not fail the run before this list is updated.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.085450" elapsed="0.008645"/>
+</kw>
+<kw name="And the sidebar has contact links for" owner="site">
+<variable name="&amp;{icons}">
+<msg time="2026-12-23T09:32:08.095014" level="INFO">&amp;{icons} = { LinkedIn=linkedin | GitHub=github | email=envelope }</msg>
+<var>LinkedIn=linkedin</var>
+<var>GitHub=github</var>
+<var>email=envelope</var>
+<status status="PASS" start="2026-12-23T09:32:08.094761" elapsed="0.000295"/>
+</variable>
+<for flavor="IN">
+<iter>
+<kw name="Get Element Count" owner="Browser">
+<arg>aside ul.social a.sc-${icons}[${name}]</arg>
+<arg>==</arg>
+<arg>1</arg>
+<arg>message=The sidebar has no ${name} contact link.</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.095696" elapsed="0.006584"/>
+</kw>
+<var name="${name}">LinkedIn</var>
+<status status="PASS" start="2026-12-23T09:32:08.095471" elapsed="0.006893"/>
+</iter>
+<iter>
+<kw name="Get Element Count" owner="Browser">
+<arg>aside ul.social a.sc-${icons}[${name}]</arg>
+<arg>==</arg>
+<arg>1</arg>
+<arg>message=The sidebar has no ${name} contact link.</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.102688" elapsed="0.004600"/>
+</kw>
+<var name="${name}">GitHub</var>
+<status status="PASS" start="2026-12-23T09:32:08.102490" elapsed="0.004873"/>
+</iter>
+<iter>
+<kw name="Get Element Count" owner="Browser">
+<arg>aside ul.social a.sc-${icons}[${name}]</arg>
+<arg>==</arg>
+<arg>1</arg>
+<arg>message=The sidebar has no ${name} contact link.</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the count of elements found with ``selector``.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.107665" elapsed="0.004402"/>
+</kw>
+<var name="${name}">email</var>
+<status status="PASS" start="2026-12-23T09:32:08.107478" elapsed="0.004663"/>
+</iter>
+<var>${name}</var>
+<value>@{expected}</value>
+<status status="PASS" start="2026-12-23T09:32:08.095247" elapsed="0.016947"/>
+</for>
+<arg>@{CONTACT_LINKS}</arg>
+<status status="PASS" start="2026-12-23T09:32:08.094384" elapsed="0.017910"/>
+</kw>
+<kw name="And the page is headed &quot;About&quot;" owner="site" source_name="the page is headed &quot;${heading}&quot;">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-12-23T09:32:08.123044" level="INFO">Text: ['About']</msg>
+<arg>article.single h1</arg>
+<arg>==</arg>
+<arg>${heading}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.112917" elapsed="0.010229"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:08.112502" elapsed="0.010736"/>
+</kw>
+<kw name="When the visitor opens the CV page" owner="visitor" source_name="the visitor opens the ${page:home|CV} page">
+<variable name="&amp;{paths}">
+<msg time="2026-12-23T09:32:08.123925" level="INFO">&amp;{paths} = { home=/ | CV=/cv/ }</msg>
+<var>home=/</var>
+<var>CV=/cv/</var>
+<status status="PASS" start="2026-12-23T09:32:08.123717" elapsed="0.000242"/>
+</variable>
+<kw name="Go To" owner="Browser">
+<msg time="2026-12-23T09:32:08.200178" level="INFO">Successfully opened URL https://chedea.eu/cv/</msg>
+<arg>${BASE_URL}${paths}[${page}]</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Navigates to the given ``url``.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.124135" elapsed="0.076393"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:08.123442" elapsed="0.077292"/>
+</kw>
+<kw name="Then the page is headed &quot;CV&quot;" owner="site" source_name="the page is headed &quot;${heading}&quot;">
+<kw name="Get Text" owner="Browser">
+<msg time="2026-12-23T09:32:08.255356" level="INFO">Text: ['CV']</msg>
+<arg>article.single h1</arg>
+<arg>==</arg>
+<arg>${heading}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.201944" elapsed="0.053576"/>
+</kw>
+<status status="PASS" start="2026-12-23T09:32:08.201166" elapsed="0.054552"/>
+</kw>
+<kw name="And the CV sections are" owner="site">
+<kw name="Evaluate JavaScript" owner="Browser">
+<msg time="2026-12-23T09:32:08.261572" level="INFO">JavaScript executed successfully.</msg>
+<msg time="2026-12-23T09:32:08.261798" level="INFO">${sections} = ['Summary', 'Experience', 'Education', 'Certifications', 'Volunteering', 'Languages']</msg>
+<var>${sections}</var>
+<arg>${None}</arg>
+<arg>() =&gt; [...document.querySelectorAll('.cv h2')].map(heading =&gt; heading.textContent.trim())</arg>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Executes the given JavaScript in the browser page.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.256546" elapsed="0.005314"/>
+</kw>
+<kw name="Lists Should Be Equal" owner="Collections">
+<arg>${sections}</arg>
+<arg>${expected}</arg>
+<doc>Fails if given lists are unequal.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.262097" elapsed="0.000382"/>
+</kw>
+<arg>@{CV_SECTIONS}</arg>
+<status status="PASS" start="2026-12-23T09:32:08.256016" elapsed="0.006557"/>
+</kw>
+<kw name="End the visit" owner="visitor" type="TEARDOWN">
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Close Context" owner="Browser">
+<msg time="2026-12-23T09:32:08.266579" level="INFO">Switching browser to CURRENT</msg>
+<msg time="2026-12-23T09:32:08.268640" level="INFO">Returned active browser id. CURRENT</msg>
+<msg time="2026-12-23T09:32:08.270233" level="INFO">Switching context to CURRENT in CURRENT</msg>
+<msg time="2026-12-23T09:32:08.273741" level="INFO">Returned active context id: CURRENT</msg>
+<msg time="2026-12-23T09:32:08.274539" level="INFO">Switching context to context=263910d8-4457-47e2-bd46-358bc54d286a in CURRENT</msg>
+<msg time="2026-12-23T09:32:08.279438" level="INFO">Successfully changed active context: context=263910d8-4457-47e2-bd46-358bc54d286a</msg>
+<msg time="2026-12-23T09:32:08.284908" level="INFO">Successfully closed Context</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes a Context.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.263691" elapsed="0.021413"/>
+</kw>
+<arg>Close Context</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible errorw.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.263308" elapsed="0.021899"/>
+</kw>
+<kw name="Get Variable Value" owner="BuiltIn">
+<msg time="2026-12-23T09:32:08.286352" level="INFO">${recording} = </msg>
+<var>${recording}</var>
+<arg>${RECORDING_DIR}</arg>
+<arg>${EMPTY}</arg>
+<doc>Returns variable value or `default` if the variable does not exist.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.285427" elapsed="0.000957"/>
+</kw>
+<if>
+<branch type="IF" condition="$recording">
+<kw name="Slug For" owner="Recordings">
+<var>${slug}</var>
+<arg>${TEST NAME}</arg>
+<doc>Turn a scenario name into a name that is safe to use for a file.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:08.286780" elapsed="0.000088"/>
+</kw>
+<kw name="Keep Video" owner="Recordings">
+<var>${video}</var>
+<arg>${recording}</arg>
+<arg>${OUTPUT DIR}/videos/${slug}.webm</arg>
+<doc>Move the one video Playwright recorded in ``recording_dir`` to ``target``.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:08.287015" elapsed="0.000064"/>
+</kw>
+<if>
+<branch type="IF" condition="$video">
+<kw name="Log" owner="BuiltIn">
+<arg>&lt;video controls preload="none" width="640" src="videos/${slug}.webm"&gt;&lt;/video&gt;</arg>
+<arg>html=True</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-23T09:32:08.287368" elapsed="0.000057"/>
+</kw>
+<status status="NOT RUN" start="2026-12-23T09:32:08.287162" elapsed="0.000308"/>
+</branch>
+<status status="NOT RUN" start="2026-12-23T09:32:08.287142" elapsed="0.000372"/>
+</if>
+<status status="NOT RUN" start="2026-12-23T09:32:08.286494" elapsed="0.001044"/>
+</branch>
+<status status="PASS" start="2026-12-23T09:32:08.286465" elapsed="0.001106"/>
+</if>
+<doc>Test teardown: closes the visit, which is also what saves its video and trace.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.262933" elapsed="0.024700"/>
+</kw>
+<tag>structure</tag>
+<timeout value="2 minutes"/>
+<status status="PASS" start="2026-12-23T09:32:07.352866" elapsed="0.934839"/>
+</test>
+<doc>The site has all the parts a visitor expects to find.</doc>
+<status status="PASS" start="2026-12-23T09:32:07.343538" elapsed="0.950815"/>
+</suite>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-12-23T09:32:08.412718" level="INFO">Closed all browsers</msg>
+<arg>ALL</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-12-23T09:32:08.298103" elapsed="0.114922"/>
+</kw>
+<doc>What a visitor to chedea.eu should be able to see and do, written as
+scenarios. One file per feature.</doc>
+<status status="PASS" start="2026-12-23T09:32:01.708773" elapsed="6.704348"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">links</stat>
+<stat pass="1" fail="0" skip="0">structure</stat>
+</tag>
+<suite>
+<stat name="chedea.eu" id="s1" pass="2" fail="0" skip="0">chedea.eu</stat>
+<stat name="Links" id="s1-s1" pass="1" fail="0" skip="0">chedea.eu.Links</stat>
+<stat name="Site structure" id="s1-s2" pass="1" fail="0" skip="0">chedea.eu.Site structure</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
