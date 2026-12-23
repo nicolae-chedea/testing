@@ -7,6 +7,11 @@ Documentation       What the site is expected to say. When the site changes (a n
 ${NAME_ON_SITE}             Nicu CHEDEA
 ${ROLE}                     Software QA Manager
 ${EMAIL}                    nicu@chedea.eu
+${GITHUB_URL}               https://github.com/nicolae-chedea
+
+# The CV as a PDF: the name the browser saves it under, and the name printed in it.
+${CV_FILE_NAME}             Nicolae-Chedea-CV.pdf
+${NAME_ON_CV}               Nicolae CHEDEA
 
 # The sidebar menu and contact icons, in the order they appear.
 @{MENU}                     About    CV    CV (PDF)    Testing

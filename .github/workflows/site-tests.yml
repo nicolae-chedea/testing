@@ -9,14 +9,19 @@ on:
   # Sent by the site's own repository after it deploys (see the README).
   repository_dispatch:
     types: [site-deployed]
+  # A change to the tests is tried in all three browsers before it is merged.
+  # Nothing is published from a pull request.
+  pull_request:
 
 permissions:
   contents: read
 
-# One run at a time, so two runs never publish over each other.
+# Publishing runs go one at a time, so two runs never publish over each other.
+# Pull requests have a group of their own per branch, where a new push replaces
+# the run of the previous one.
 concurrency:
-  group: site-tests
-  cancel-in-progress: false
+  group: site-tests-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   TARGET: https://chedea.eu
@@ -76,7 +81,8 @@ jobs:
     name: Publish the results
     needs: scenarios
     # Failed scenarios are results too, so publish unless the run was cancelled.
-    if: ${{ !cancelled() }}
+    # A pull request publishes nothing.
+    if: ${{ !cancelled() && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
