@@ -9,7 +9,7 @@ ${ROLE}                     Software QA Manager
 ${EMAIL}                    nicu@chedea.eu
 
 # The sidebar menu and contact icons, in the order they appear.
-@{MENU}                     About    CV    CV (PDF)
+@{MENU}                     About    CV    CV (PDF)    Testing
 @{CONTACT_LINKS}            LinkedIn    GitHub    email
 
 @{CV_SECTIONS}              Summary    Experience    Education    Certifications    Volunteering    Languages
