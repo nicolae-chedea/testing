@@ -1,0 +1,17 @@
+# Python
+.venv
+__pycache__
+.pytest_cache
+
+# Results of local runs
+results
+site
+output.xml
+log.html
+report.html
+playwright-log.txt
+/browser
+/videos
+/traces
+
+.DS_Store

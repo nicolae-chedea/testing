@@ -1,0 +1,128 @@
+name: Site tests
+
+on:
+  schedule:
+    # Every Monday at 05:23 UTC. Off the hour, when GitHub's scheduler is less busy.
+    - cron: "23 5 * * 1"
+  # The "Run workflow" button on the Actions page.
+  workflow_dispatch:
+  # Sent by the site's own repository after it deploys (see the README).
+  repository_dispatch:
+    types: [site-deployed]
+
+permissions:
+  contents: read
+
+# One run at a time, so two runs never publish over each other.
+concurrency:
+  group: site-tests
+  cancel-in-progress: false
+
+env:
+  TARGET: https://chedea.eu
+  PYTHON_VERSION: "3.13"
+
+jobs:
+  helpers:
+    name: Python helpers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install the requirements
+        run: pip install -r requirements.txt
+      - name: Run the unit tests
+        run: python -m pytest unit
+
+  scenarios:
+    name: Scenarios in ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    strategy:
+      # A failure in one browser must not stop the others.
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install Robot Framework and the Browser library
+        run: pip install -r requirements.txt
+      - name: Install ${{ matrix.browser }}
+        run: rfbrowser install --with-deps ${{ matrix.browser }}
+      - name: Run the scenarios
+        # Video and trace are recorded in one browser only: they are large.
+        run: >-
+          robot
+          --variable BASE_URL:${{ env.TARGET }}
+          --variable BROWSER:${{ matrix.browser }}
+          --variable RECORD:${{ matrix.browser == 'chromium' }}
+          --outputdir results/${{ matrix.browser }}
+          tests
+      - name: Keep the results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ matrix.browser }}
+          path: results/${{ matrix.browser }}
+          retention-days: 14
+
+  publish:
+    name: Publish the results
+    needs: scenarios
+    # Failed scenarios are results too, so publish unless the run was cancelled.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install the requirements
+        run: pip install -r requirements.txt
+      - name: Collect the results of every browser
+        uses: actions/download-artifact@v8
+        with:
+          pattern: results-*
+          path: results
+      - name: Fetch the published site
+        # The site lives on the gh-pages branch. The first run has none yet.
+        run: |
+          mkdir site
+          if git fetch --quiet --depth 1 origin gh-pages; then
+            git archive FETCH_HEAD | tar -x -C site
+          fi
+      - name: Add this run to the site
+        run: >-
+          python scripts/build_site.py
+          --results results
+          --site site
+          --run-id "${{ github.run_number }}"
+          --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          --trigger "${{ github.event_name }}"
+          --target "${{ env.TARGET }}"
+          --site-url "${{ vars.SITE_URL || 'https://chedea.eu/testing' }}"
+          --custom-domain "${{ vars.CUSTOM_DOMAIN }}"
+          --repo-url "${{ github.server_url }}/${{ github.repository }}"
+          --summary "$GITHUB_STEP_SUMMARY"
+      - name: Publish
+        # The branch is replaced by a single commit each time, so the videos and
+        # traces of old runs do not pile up in the repository's history.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd site
+          git init --quiet --initial-branch gh-pages
+          git add --all
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet --message "Results of run ${{ github.run_number }}"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
