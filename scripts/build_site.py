@@ -407,7 +407,7 @@ def main() -> None:
     parser.add_argument("--run-url", default="", help="address of the GitHub Actions run")
     parser.add_argument("--trigger", default="local", help="what started the run (the GitHub event name)")
     parser.add_argument("--target", default="https://chedea.eu", help="the site that was tested")
-    parser.add_argument("--site-url", default="https://chedea.eu/testing", help="where this results site is published")
+    parser.add_argument("--site-url", default="https://testing.chedea.eu", help="where this results site is published")
     parser.add_argument("--repo-url", default="https://github.com/nicolae-chedea/testing")
     parser.add_argument("--custom-domain", default="", help="write a CNAME file for this domain")
     parser.add_argument("--keep", type=int, default=10, help="how many runs to keep")

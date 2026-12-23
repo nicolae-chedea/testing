@@ -14,7 +14,7 @@ import urllib.request
 from urllib.parse import urldefrag, urlsplit
 
 # Says who is asking, so the owner of a linked site can tell what this is.
-USER_AGENT = "chedea.eu-site-tests (+https://chedea.eu/testing/)"
+USER_AGENT = "chedea.eu-site-tests (+https://testing.chedea.eu/)"
 
 
 def sort_links(site_url: str, hrefs: list[str]) -> dict[str, list[str]]:

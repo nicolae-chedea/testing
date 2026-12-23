@@ -111,7 +111,7 @@ jobs:
           --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           --trigger "${{ github.event_name }}"
           --target "${{ env.TARGET }}"
-          --site-url "${{ vars.SITE_URL || 'https://chedea.eu/testing' }}"
+          --site-url "${{ vars.SITE_URL || 'https://testing.chedea.eu' }}"
           --custom-domain "${{ vars.CUSTOM_DOMAIN }}"
           --repo-url "${{ github.server_url }}/${{ github.repository }}"
           --summary "$GITHUB_STEP_SUMMARY"
